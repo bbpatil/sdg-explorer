@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student SDG Explorer — Learn, Build &amp; Make an Impact</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #FAF9F6;
+      color: #0F172A;
+      font-family: 'Inter', sans-serif;
+    }
+    h1, h2, h3, h4, .font-display { font-family: 'Space Grotesk', sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* High-contrast solid deep-navy hero banner */
+    .hero-banner {
+      background-color: #0B1120 !important;
+      background-image: linear-gradient(135deg, #0B1120 0%, #111C33 50%, #0F2942 100%) !important;
+      color: #FFFFFF !important;
+    }
+    .hero-grid {
+      background-image:
+        linear-gradient(to right, rgba(226, 232, 240, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(226, 232, 240, 0.04) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .sdg-card {
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .sdg-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 34px -14px rgba(15, 23, 42, 0.16);
+      border-color: #CBD5E1;
+    }
+
+    #drawerPanel { transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+    #drawerBackdrop, .modal-backdrop { transition: opacity 0.22s ease; }
+
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-100 selection:text-emerald-900">
+
+  <!-- ================= HIGH-CONTRAST DEEP-NAVY HERO BANNER ================= -->
+  <header class="hero-banner relative border-b border-slate-700/80 overflow-hidden">
+    <div class="hero-grid">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-12 pb-10">
+        <!-- Brand & Curator Row -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-700/70">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-400 flex items-center justify-center font-display font-bold text-slate-950 text-sm shrink-0 shadow-lg ring-1 ring-white/20">
+              SDG
+            </div>
+            <div class="min-w-0">
+              <div class="font-display font-bold text-base sm:text-lg tracking-tight text-white">
+                Student SDG Explorer
+              </div>
+              <div class="font-mono text-[10px] sm:text-[11px] uppercase tracking-widest text-emerald-300 mt-0.5">
+                Learn, Build &amp; Make an Impact
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-800/95 border border-slate-600/80 text-xs text-slate-100 shadow-sm">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34D399]"></span>
+              Curated by <strong class="text-white font-semibold">Dr. Basavaraj Patil</strong>
+            </span>
+          </div>
+        </div>
+
+        <!-- Hero Title & Value Prop -->
+        <div class="pt-7 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+          <div class="lg:col-span-8">
+            <h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl leading-[1.12] tracking-tight text-white">
+              Build Real-World <span class="text-emerald-300">Projects</span> That Solve Global <span class="text-sky-300">Challenges</span>
+            </h1>
+            <p class="mt-4 text-slate-200 text-sm sm:text-base leading-relaxed max-w-2xl">
+              All 17 United Nations Sustainable Development Goals explained in plain, everyday student language. Explore semester-long end-to-end engineering, research, and social-impact builds—from problem framing and system design to working prototypes and measurable outcomes.
+            </p>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <button onclick="openModal('starterModal')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-400 hover:bg-emerald-300 text-slate-950 shadow-sm transition">
+                Student Starter Guide
+              </button>
+              <button onclick="openModal('glossaryModal')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white transition">
+                Quick Glossary
+              </button>
+            </div>
+          </div>
+
+          <!-- Saved Goals Progress Card -->
+          <div class="lg:col-span-4">
+            <div class="p-4 sm:p-5 rounded-2xl bg-slate-900/90 border border-slate-700 shadow-lg">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="font-mono text-[11px] uppercase tracking-wider text-emerald-300 font-semibold">Progress Tracker</span>
+                <button id="btnShowSaved" onclick="toggleSavedOnly()" class="px-2.5 py-1 rounded-full text-[11px] font-semibold border border-slate-600 bg-slate-800 text-slate-200 hover:bg-slate-700 transition">
+                  View Saved
+                </button>
+              </div>
+              <div id="savedCounter" class="font-display font-bold text-2xl text-white">My Saved Goals: 0 / 17</div>
+              <div class="mt-3 w-full h-2.5 rounded-full bg-slate-700 overflow-hidden">
+                <div id="savedProgressBar" class="h-full bg-gradient-to-r from-emerald-400 to-cyan-400 transition-all duration-300" style="width: 0%"></div>
+              </div>
+              <p class="mt-2.5 text-xs text-slate-300">Bookmark goals you care about and save your personal build notes right in your browser.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= STICKY TOP COMMAND BAR ================= -->
+  <div class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 space-y-2.5">
+      <!-- Row 1: Search, Active Badge, Reset, View Toggle -->
+      <div class="flex flex-wrap items-center justify-between gap-2.5">
+        <div class="relative flex-1 min-w-[210px] max-w-md">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7" /><path d="M21 21l-4.3-4.3" />
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Search goals, projects, skills, or careers…"
+            class="w-full bg-slate-50 border border-slate-300 rounded-lg pl-9 pr-3 py-1.5 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition"
+          />
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="activeFilterBadge" class="hidden font-mono text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">0 active</span>
+
+          <select id="streamSelect" aria-label="Filter by stream or domain" class="bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <option value="all">All Streams / Domains</option>
+            <option value="Engineering">Engineering</option>
+            <option value="Science">Science</option>
+            <option value="Arts & Humanities">Arts &amp; Humanities</option>
+            <option value="Business & Law">Business &amp; Law</option>
+            <option value="Medicine & Health">Medicine &amp; Health</option>
+            <option value="Architecture & Design">Architecture &amp; Design</option>
+          </select>
+
+          <button id="btnGreenToggle" onclick="toggleGreenOnly()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 transition">
+            Green &amp; Eco-Friendly
+          </button>
+
+          <button onclick="resetFilters()" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-xs font-medium text-slate-700 transition">
+            Reset
+          </button>
+
+          <div class="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200" role="group" aria-label="View Switcher">
+            <button id="btnGridView" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-900 text-white transition">Grid</button>
+            <button id="btnMatrixView" class="px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 transition">Matrix</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2: 4 Thematic Pillar Filter Pills -->
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+        <button data-pillar="all" class="pillar-pill shrink-0 px-3 py-1 rounded-full text-xs font-semibold bg-slate-900 text-white transition">All 17 Goals</button>
+        <button data-pillar="people" class="pillar-pill shrink-0 px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 hover:bg-rose-50 hover:text-rose-700 transition">
+          <span class="inline-block w-2 h-2 rounded-full bg-rose-500 mr-1.5"></span>People
+        </button>
+        <button data-pillar="prosperity" class="pillar-pill shrink-0 px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 hover:bg-amber-50 hover:text-amber-800 transition">
+          <span class="inline-block w-2 h-2 rounded-full bg-amber-500 mr-1.5"></span>Prosperity
+        </button>
+        <button data-pillar="planet" class="pillar-pill shrink-0 px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition">
+          <span class="inline-block w-2 h-2 rounded-full bg-emerald-600 mr-1.5"></span>Planet
+        </button>
+        <button data-pillar="governance" class="pillar-pill shrink-0 px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+          <span class="inline-block w-2 h-2 rounded-full bg-indigo-600 mr-1.5"></span>Governance &amp; Partnerships
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 min-h-[55vh]">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+      <span id="resultsCount" class="font-mono text-xs text-slate-500">Showing 17 of 17 goals</span>
+      <span class="text-xs text-slate-500">Click any card or row to open its 5-tab semester build blueprint</span>
+    </div>
+
+    <!-- Grid View -->
+    <div id="gridView" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+    <!-- Matrix Table View -->
+    <div id="matrixView" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-slate-50 border-b border-slate-200 font-mono text-[11px] uppercase tracking-wider text-slate-500">
+            <tr>
+              <th class="py-3.5 px-4 w-24">Goal</th>
+              <th class="py-3.5 px-4">Title &amp; Summary</th>
+              <th class="py-3.5 px-4 hidden sm:table-cell">Pillar</th>
+              <th class="py-3.5 px-4 hidden md:table-cell">Streams</th>
+              <th class="py-3.5 px-4 hidden lg:table-cell">Green Pick</th>
+              <th class="py-3.5 px-4 text-right">Action</th>
+            </tr>
+          </thead>
+          <tbody id="matrixBody" class="divide-y divide-slate-100 text-sm"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-20 bg-white rounded-2xl border border-dashed border-slate-300">
+      <h3 class="font-display font-bold text-lg text-slate-800">No goals match your active filters</h3>
+      <p class="text-sm text-slate-500 mt-1 mb-4">Try clearing your search or turning off one of the active filters.</p>
+      <button onclick="resetFilters()" class="px-4 py-2 rounded-lg bg-slate-900 text-white text-sm font-medium hover:bg-slate-800 transition">Show All 17 Goals</button>
+    </div>
+  </main>
+
+  <!-- ================= 5-TAB SLIDE-OVER DETAIL DRAWER ================= -->
+  <div id="drawerOverlay" class="fixed inset-0 z-50 hidden" aria-modal="true" role="dialog">
+    <div id="drawerBackdrop" class="fixed inset-0 bg-slate-950/65 backdrop-blur-xs opacity-0" onclick="closeDrawer()"></div>
+    <aside id="drawerPanel" class="fixed inset-y-0 right-0 w-full max-w-3xl bg-white shadow-2xl flex flex-col transform translate-x-full">
+      <!-- Drawer Header -->
+      <div class="p-5 sm:p-6 bg-slate-900 text-white border-b border-slate-800 flex items-start justify-between gap-4">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span id="dBadge" class="px-2.5 py-0.5 rounded-md font-mono text-xs font-bold text-white"></span>
+            <span id="dPillarBadge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-200 border border-slate-600"></span>
+            <span id="dGreenTag" class="hidden text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/40">Green &amp; Eco-Friendly</span>
+          </div>
+          <h2 id="dTitle" class="font-display text-2xl sm:text-3xl font-bold text-white leading-tight"></h2>
+          <p id="dHook" class="text-xs sm:text-sm text-slate-300 mt-1.5"></p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="dSaveBtn" onclick="toggleSaveCurrent()" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition"></button>
+          <button onclick="closeDrawer()" class="p-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition" aria-label="Close drawer">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- 5 Drawer Tabs -->
+      <div class="px-4 sm:px-6 border-b border-slate-200 bg-white flex items-center gap-1 overflow-x-auto no-scrollbar">
+        <button data-tab="overview" class="drawer-tab py-3 px-3 text-xs sm:text-sm font-semibold border-b-2 border-emerald-600 text-emerald-700 whitespace-nowrap transition">1. Overview</button>
+        <button data-tab="projects" class="drawer-tab py-3 px-3 text-xs sm:text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-900 whitespace-nowrap transition">2. End-to-End Projects</button>
+        <button data-tab="impact" class="drawer-tab py-3 px-3 text-xs sm:text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-900 whitespace-nowrap transition">3. Real-World Impact</button>
+        <button data-tab="careers" class="drawer-tab py-3 px-3 text-xs sm:text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-900 whitespace-nowrap transition">4. Skills &amp; Career Paths</button>
+        <button data-tab="notes" class="drawer-tab py-3 px-3 text-xs sm:text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-900 whitespace-nowrap transition">5. My Project Notes</button>
+      </div>
+
+      <!-- Drawer Body -->
+      <div class="flex-1 overflow-y-auto p-5 sm:p-6">
+        <!-- Tab 1: Overview & Plain-English Breakdown -->
+        <div id="tab-overview" class="tab-panel space-y-4">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="font-mono text-[11px] uppercase tracking-wider font-semibold text-slate-500 mb-1.5">In Plain English</div>
+            <p id="dExplain" class="text-sm text-slate-800 leading-relaxed"></p>
+          </div>
+          <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200">
+            <div class="font-mono text-[11px] uppercase tracking-wider font-semibold text-emerald-800 mb-1.5">Why It Matters</div>
+            <p id="dWhy" class="text-sm text-slate-800 leading-relaxed"></p>
+          </div>
+          <div class="p-4 rounded-xl bg-sky-50/70 border border-sky-200">
+            <div class="font-mono text-[11px] uppercase tracking-wider font-semibold text-sky-800 mb-1.5">Real-Life Impact Example</div>
+            <p id="dExample" class="text-sm text-slate-800 leading-relaxed"></p>
+          </div>
+          <div>
+            <div class="font-mono text-[11px] uppercase tracking-wider font-semibold text-slate-500 mb-2">Best-Fit Streams / Domains</div>
+            <div id="dStreams" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+
+        <!-- Tab 2: End-to-End Projects -->
+        <div id="tab-projects" class="tab-panel hidden space-y-3.5">
+          <div class="p-3.5 rounded-xl bg-slate-900 text-slate-100 text-xs sm:text-sm leading-relaxed">
+            <strong class="text-emerald-300">Semester-Long End-to-End Build Blueprint:</strong> Follow these four stages to turn this goal into a complete, tested engineering, research, or social-impact solution you can present in your portfolio.
+          </div>
+          <div class="p-4 rounded-xl bg-sky-50/70 border border-sky-200">
+            <div class="font-mono text-[11px] font-bold uppercase tracking-wider text-sky-800 mb-1.5">Stage 1 · Problem Framing</div>
+            <p id="dProjFraming" class="text-sm text-slate-800 leading-relaxed"></p>
+          </div>
+          <div class="p-4 rounded-xl bg-indigo-50/70 border border-indigo-200">
+            <div class="font-mono text-[11px] font-bold uppercase tracking-wider text-indigo-800 mb-1.5">Stage 2 · Architecture &amp; System Design</div>
+            <p id="dProjDesign" class="text-sm text-slate-800 leading-relaxed"></p>
+          </div>
+          <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200">
+            <div class="font-mono text-[11px] font-bold uppercase tracking-wider text-amber-800 mb-1.5">Stage 3 · Working Prototype &amp; Field Testing</div>
+            <p id="dProjProto" class="text-sm text-slate-800 leading-relaxed"></p>
+          </div>
+          <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200">
+            <div class="font-mono text-[11px] font-bold uppercase tracking-wider text-emerald-800 mb-1.5">Stage 4 · Measurable Real-World Impact</div>
+            <p id="dProjImpact" class="text-sm text-slate-800 leading-relaxed"></p>
+          </div>
+        </div>
+
+        <!-- Tab 3: Real-World Impact (7 Levels) -->
+        <div id="tab-impact" class="tab-panel hidden space-y-3">
+          <p class="text-xs sm:text-sm text-slate-600 mb-1">
+            See how one practical idea scales from everyday individual action all the way to global collaboration.
+          </p>
+          <div id="dImpactLevels" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Tab 4: Skills & Career Paths -->
+        <div id="tab-careers" class="tab-panel hidden space-y-5">
+          <div>
+            <div class="font-mono text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">What You Learn by Building This</div>
+            <div id="dSkills" class="flex flex-wrap gap-2"></div>
+          </div>
+          <div>
+            <div class="font-mono text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">Future Roles &amp; Career Paths</div>
+            <div id="dJobs" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          </div>
+        </div>
+
+        <!-- Tab 5: My Project Notes -->
+        <div id="tab-notes" class="tab-panel hidden space-y-4">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="font-display font-bold text-sm text-slate-900 mb-1">My Build Idea &amp; Action Notes</div>
+            <p class="text-xs text-slate-500 mb-3">Saved automatically to your browser for this specific goal—great for tracking team ideas, problem statements, and test results.</p>
+            <textarea
+              id="dNoteBox"
+              rows="8"
+              placeholder="Write your problem statement, team members, tools you plan to use, and how you will test your solution…"
+              class="w-full rounded-xl border border-slate-300 bg-white p-3.5 text-sm text-slate-800 leading-relaxed focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            ></textarea>
+            <div id="dNoteStatus" class="font-mono text-[11px] text-emerald-700 mt-2 h-4"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Drawer Footer -->
+      <div class="p-4 border-t border-slate-200 bg-slate-50 flex items-center justify-between gap-3">
+        <button id="btnPrev" onclick="navigateDrawer(-1)" class="px-3.5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-xs sm:text-sm font-medium text-slate-700 transition">← Previous Goal</button>
+        <span class="font-mono text-[11px] text-slate-400 hidden sm:inline">ESC to close · ← / → arrows</span>
+        <button id="btnNext" onclick="navigateDrawer(1)" class="px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-xs sm:text-sm font-medium text-white transition">Next Goal →</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ================= STUDENT STARTER GUIDE MODAL ================= -->
+  <div id="starterModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4" aria-modal="true" role="dialog">
+    <div class="modal-backdrop fixed inset-0 bg-slate-950/65 backdrop-blur-xs" onclick="closeModal('starterModal')"></div>
+    <div class="relative bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[88vh] overflow-y-auto border border-slate-200">
+      <div class="p-5 sm:p-6 bg-emerald-50 border-b border-emerald-200 flex items-start justify-between gap-4">
+        <div>
+          <div class="font-mono text-[11px] uppercase tracking-widest text-emerald-800 font-semibold">4-Step Build Roadmap</div>
+          <h2 class="font-display text-2xl font-bold text-slate-900 mt-0.5">Student Starter Guide</h2>
+        </div>
+        <button onclick="closeModal('starterModal')" class="p-2 rounded-lg text-slate-600 hover:bg-emerald-100 transition" aria-label="Close modal">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-5 sm:p-6 space-y-3.5 text-sm">
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="font-display font-bold text-slate-900 mb-1">1. Pick a Problem Around You</div>
+          <p class="text-slate-600">Look at your campus, local transit stops, hospital networks, or agricultural belts. Use the Stream/Domain dropdown to find goals that match your strengths, then click <strong>Save Goal</strong>.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="font-display font-bold text-slate-900 mb-1">2. Frame It Clearly &amp; Design the System</div>
+          <p class="text-slate-600">Talk to real users first. Write down who faces the problem, sketch your system design, and keep your solution simple, affordable, and easy to maintain.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="font-display font-bold text-slate-900 mb-1">3. Build a Working Prototype &amp; Test in the Field</div>
+          <p class="text-slate-600">Turn your design into a live working prototype over the semester. Collect real feedback from community members, fix what breaks, and measure before-and-after results.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="font-display font-bold text-slate-900 mb-1">4. Show Measurable Impact in Your Portfolio</div>
+          <p class="text-slate-600">Document numbers—time saved, energy cut, errors reduced, or people reached. Use the <strong>My Project Notes</strong> tab to keep your progress organized.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= QUICK GLOSSARY MODAL ================= -->
+  <div id="glossaryModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4" aria-modal="true" role="dialog">
+    <div class="modal-backdrop fixed inset-0 bg-slate-950/65 backdrop-blur-xs" onclick="closeModal('glossaryModal')"></div>
+    <div class="relative bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[88vh] overflow-y-auto border border-slate-200">
+      <div class="p-5 sm:p-6 bg-sky-50 border-b border-sky-200 flex items-start justify-between gap-4">
+        <div>
+          <div class="font-mono text-[11px] uppercase tracking-widest text-sky-800 font-semibold">Plain-English Reference</div>
+          <h2 class="font-display text-2xl font-bold text-slate-900 mt-0.5">Quick Glossary</h2>
+        </div>
+        <button onclick="closeModal('glossaryModal')" class="p-2 rounded-lg text-slate-600 hover:bg-sky-100 transition" aria-label="Close modal">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm">
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="font-display font-bold text-slate-900">Carbon Footprint</div>
+          <p class="text-slate-600 mt-1 text-xs leading-relaxed">The total greenhouse gases released by everyday activities, buildings, transport, manufacturing, and digital servers.</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="font-display font-bold text-slate-900">Green Engineering</div>
+          <p class="text-slate-600 mt-1 text-xs leading-relaxed">Designing products, software, structures, and energy systems that cut waste, pollution, water use, and carbon emissions.</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="font-display font-bold text-slate-900">Circular Economy</div>
+          <p class="text-slate-600 mt-1 text-xs leading-relaxed">Keeping materials in use longer through repair, reuse, sharing, and recycling instead of throwing items away after one use.</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="font-display font-bold text-slate-900">Sustainability</div>
+          <p class="text-slate-600 mt-1 text-xs leading-relaxed">Meeting today's human needs fairly without harming the environment or reducing options for future generations.</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="font-display font-bold text-slate-900">Field Testing</div>
+          <p class="text-slate-600 mt-1 text-xs leading-relaxed">Trying out your working prototype in real everyday settings with actual users to spot flaws and gather honest feedback.</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="font-display font-bold text-slate-900">Measurable Impact</div>
+          <p class="text-slate-600 mt-1 text-xs leading-relaxed">Clear numbers that prove your solution worked—such as liters of water saved, hours reduced, or cost lowered.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="border-t border-slate-200 bg-white mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <div><strong class="text-slate-800">Student SDG Explorer</strong> — Learn, Build &amp; Make an Impact</div>
+      <div class="font-mono text-slate-600">Curated by Dr. Basavaraj Patil</div>
+    </div>
+  </footer>
+
+  <!-- ================= DATA & INTERACTIVE SCRIPT ================= -->
+  <script>
+    const PILLARS = {
+      people: { label: "People", badge: "bg-rose-50 text-rose-700 border-rose-200" },
+      prosperity: { label: "Prosperity", badge: "bg-amber-50 text-amber-800 border-amber-200" },
+      planet: { label: "Planet", badge: "bg-emerald-50 text-emerald-700 border-emerald-200" },
+      governance: { label: "Governance & Partnerships", badge: "bg-indigo-50 text-indigo-700 border-indigo-200" }
+    };
+
+    const SDGS = [
+      {
+        n: 1, title: "No Poverty", color: "#E5243B", pillar: "people", green: false,
+        streams: ["Business & Law", "Engineering", "Arts & Humanities"],
+        hook: "How do we make sure every family has a fair shot at financial security?",
+        explain: "This goal focuses on ending extreme poverty so families can afford food, shelter, healthcare, and education without falling into debt traps when unexpected emergencies happen.",
+        why: "Many working families across urban centers and rural communities still struggle to access fair savings tools, scholarships, and reliable social support.",
+        example: "A street vendor loses a week's earnings during heavy rains—a simple mobile savings and relief-verification platform helps them recover quickly without high-interest borrowing.",
+        topic: "accessible financial safety nets and benefit delivery",
+        asset: "digital welfare eligibility & micro-savings platform",
+        skills: ["User Research", "Financial Modeling", "Full-Stack Design", "Privacy-Safe Systems", "Community Outreach"],
+        jobs: ["Fintech Product Designer", "Social Impact Analyst", "Public Service Technologist", "Microfinance Strategist"]
+      },
+      {
+        n: 2, title: "Zero Hunger", color: "#DDA63A", pillar: "people", green: false,
+        streams: ["Science", "Engineering", "Business & Law"],
+        hook: "How can we cut food waste and help agricultural belts grow smarter?",
+        explain: "Zero Hunger is about making sure everyone gets nutritious food every day while helping farms protect soil health and stop produce from spoiling between harvest and table.",
+        why: "Huge amounts of fresh food are lost before reaching kitchens due to poor storage alerts, unpredictable weather, and weak coordination with local food banks.",
+        example: "When an event or cafeteria finishes with extra untouched meals, an automated pickup alert connects directly with nearby community kitchens within minutes.",
+        topic: "food-loss reduction and precision farming support",
+        asset: "soil-health sensing & surplus food-matching network",
+        skills: ["Sensor Prototyping", "Supply-Chain Mapping", "Data Analytics", "Agricultural Literacy", "Mobile App Design"],
+        jobs: ["Agri-Tech Engineer", "Food Supply-Chain Analyst", "Nutrition Program Specialist", "Sustainable Food Founder"]
+      },
+      {
+        n: 3, title: "Good Health and Well-Being", color: "#4C9F38", pillar: "people", green: false,
+        streams: ["Medicine & Health", "Engineering", "Science"],
+        hook: "How do we make preventive care and mental health support easy to reach?",
+        explain: "This goal covers both physical and mental health at every age—from clean air and early screening to stress management and accessible care across hospital networks and rural clinics.",
+        why: "Long waiting lines, confusing medical info, and exam burnout affect millions of people who could benefit from faster, friendlier preventive tools.",
+        example: "A rural clinic uses a portable digital triage kit to flag high-risk patients early and connect them remotely with doctors in urban hospital networks.",
+        topic: "accessible preventive health and early risk triage",
+        asset: "tele-triage & patient health-tracking system",
+        skills: ["Clinical Workflow Analysis", "Accessible UX", "Data Privacy", "Health Communication", "Statistical Modeling"],
+        jobs: ["Health-Tech Developer", "Biomedical Data Analyst", "Public Health Coordinator", "Healthcare UX Designer"]
+      },
+      {
+        n: 4, title: "Quality Education", color: "#C5192D", pillar: "people", green: false,
+        streams: ["Arts & Humanities", "Engineering", "Science"],
+        hook: "How do we build learning tools that work for every student, everywhere?",
+        explain: "Quality Education ensures every learner gets fair access to engaging teaching, safe classrooms, and practical skills—even with slow internet or language barriers.",
+        why: "Not every student learns best from dense textbooks. Interactive, multilingual, and offline-ready tools help learners build confidence and real skills faster.",
+        example: "An offline-capable study app translates complex science lessons into clear audio explanations and practice quizzes for learners in low-connectivity communities.",
+        topic: "inclusive, multilingual, and skill-focused learning",
+        asset: "offline adaptive learning & peer-mentoring platform",
+        skills: ["Instructional Design", "Multilingual NLP", "Frontend Architecture", "Learning Analytics", "Workshop Facilitation"],
+        jobs: ["EdTech Product Manager", "Learning Experience Designer", "Curriculum Developer", "Educational Data Analyst"]
+      },
+      {
+        n: 5, title: "Gender Equality", color: "#FF3A21", pillar: "people", green: false,
+        streams: ["Business & Law", "Arts & Humanities", "Engineering"],
+        hook: "How do we design safe spaces, fair teams, and unbiased digital tools?",
+        explain: "Gender Equality means everyone enjoys the exact same rights, safety, pay, and leadership opportunities across campuses, workplaces, public transit, and online spaces.",
+        why: "Everyday safety gaps and hidden bias in software, hiring, and public infrastructure quietly hold back talented people across every field.",
+        example: "A transit-safety platform maps well-lit routes and lets commuters trigger discreet emergency alerts even inside low-signal areas.",
+        topic: "safe mobility, digital fairness, and workplace equity",
+        asset: "encrypted safety-beacon & bias-auditing toolkit",
+        skills: ["Inclusive Design", "Bias Auditing", "Policy Literacy", "Secure Mobile Architecture", "Advocacy Research"],
+        jobs: ["Trust & Safety Analyst", "Responsible Tech Reviewer", "Equity & Inclusion Lead", "Policy Researcher"]
+      },
+      {
+        n: 6, title: "Clean Water and Sanitation", color: "#26BDE2", pillar: "planet", green: true,
+        streams: ["Science", "Engineering", "Architecture & Design"],
+        hook: "How do we detect water leaks early and protect local lakes and rivers?",
+        explain: "This goal ensures clean drinking water and safe sanitation for all communities while protecting rivers, lakes, and groundwater from sewage and industrial pollution.",
+        why: "Unnoticed pipe leaks waste massive amounts of treated water every day, and untreated runoff damages urban water bodies and public health.",
+        example: "Low-cost floating sensors monitor turbidity and pH in a local lake, automatically alerting local crews before contamination spreads.",
+        topic: "water quality monitoring and pipeline leak reduction",
+        asset: "smart water-sensor buoy & leak-reporting dashboard",
+        skills: ["Hydrology Basics", "IoT Telemetry", "Environmental Testing", "GIS Mapping", "Data Visualization"],
+        jobs: ["Water Resources Engineer", "Environmental Analyst", "Smart-Utility Developer", "Sustainability Consultant"]
+      },
+      {
+        n: 7, title: "Affordable and Clean Energy", color: "#FCC30B", pillar: "prosperity", green: true,
+        streams: ["Engineering", "Science", "Business & Law"],
+        hook: "How do we switch to clean, reliable, low-carbon power everywhere?",
+        explain: "This goal expands renewable energy—solar, wind, and hydro—while improving energy efficiency so electricity is cleaner, cheaper, and dependable for every household.",
+        why: "Cutting wasted power in buildings and shifting to clean energy are two of the fastest ways to shrink carbon footprints and lower monthly energy bills.",
+        example: "Smart rooftop solar meters help residential blocks balance daytime generation with evening demand and EV charging without overloading local grids.",
+        topic: "renewable energy optimization and carbon reduction",
+        asset: "solar load-forecasting & energy-audit platform",
+        skills: ["Energy Auditing", "Clean-Tech Prototyping", "Cost-Benefit Analysis", "Predictive Modeling", "Green Engineering"],
+        jobs: ["Renewable Energy Engineer", "Smart-Grid Analyst", "Clean-Tech Product Lead", "Energy Efficiency Consultant"]
+      },
+      {
+        n: 8, title: "Decent Work and Economic Growth", color: "#A21942", pillar: "prosperity", green: false,
+        streams: ["Business & Law", "Engineering", "Arts & Humanities"],
+        hook: "How do we create fair, safe, and future-ready jobs in local economies?",
+        explain: "This goal supports healthy, ethical economic growth, safe workplaces, fair wages, and modern digital tools that help small businesses thrive sustainably.",
+        why: "Small enterprises create most new jobs in urban centers and towns, yet many still lack affordable tools for inventory, billing, and workplace safety.",
+        example: "A simple cloud dashboard helps neighborhood workshops track orders, reduce raw-material waste, and protect worker safety logs.",
+        topic: "small-enterprise digitization and ethical work",
+        asset: "open-source business operations & safety suite",
+        skills: ["Entrepreneurship", "Operations Analysis", "Cloud Tools", "User Experience Design", "Financial Planning"],
+        jobs: ["Product Manager", "Operations Strategist", "Startup Founder", "Business Systems Analyst"]
+      },
+      {
+        n: 9, title: "Industry, Innovation and Infrastructure", color: "#FD6925", pillar: "prosperity", green: true,
+        streams: ["Engineering", "Architecture & Design", "Business & Law"],
+        hook: "How do we build greener infrastructure and smarter, low-carbon tech?",
+        explain: "This goal promotes resilient transport, reliable internet, clean manufacturing, and green engineering so industries grow without damaging the planet.",
+        why: "From low-carbon building materials to energy-efficient software, smarter engineering cuts emissions across entire industries for decades.",
+        example: "Predictive maintenance sensors on transit equipment catch wear early, cutting breakdowns, wasted energy, and expensive emergency repairs.",
+        topic: "green engineering and resilient public infrastructure",
+        asset: "predictive maintenance & low-carbon material simulator",
+        skills: ["Systems Architecture", "Green Engineering", "Lifecycle Assessment", "IoT Security", "Structural Thinking"],
+        jobs: ["Green Software Engineer", "Infrastructure Analyst", "Clean-Tech Architect", "Industrial Innovation Lead"]
+      },
+      {
+        n: 10, title: "Reduced Inequalities", color: "#DD1367", pillar: "people", green: false,
+        streams: ["Arts & Humanities", "Business & Law", "Engineering"],
+        hook: "How do we remove hidden barriers so everyone can participate equally?",
+        explain: "This goal works to close opportunity gaps linked to income, disability, age, or language—ensuring public services and technology work fairly for everyone.",
+        why: "Poor accessibility and biased algorithms quietly lock millions of people out of jobs, banking, and education every single day.",
+        example: "A voice-first multilingual interface helps older adults and low-literacy citizens complete essential digital forms independently.",
+        topic: "universal accessibility and fair-opportunity systems",
+        asset: "assistive interface & algorithmic fairness checker",
+        skills: ["Accessible Design", "Fairness Testing", "Qualitative Research", "Multilingual UX", "Ethical Reasoning"],
+        jobs: ["Accessibility UX Designer", "Policy & Equity Analyst", "Inclusive Product Manager", "Community Lead"]
+      },
+      {
+        n: 11, title: "Sustainable Cities and Communities", color: "#FD9D24", pillar: "planet", green: true,
+        streams: ["Architecture & Design", "Engineering", "Business & Law"],
+        hook: "How do we make urban centers cooler, safer, greener, and flood-ready?",
+        explain: "This goal focuses on reliable public transit, green buildings, clean air, safe walkways, and resilient stormwater systems for fast-growing urban centers.",
+        why: "Heavy traffic, urban heat, and sudden street flooding affect daily life for students, commuters, and families across every growing city.",
+        example: "Drain-level sensors paired with a live neighborhood map give residents early warnings before heavy rain floods low-lying roads.",
+        topic: "low-carbon urban mobility and flood resilience",
+        asset: "urban flood-alert & transit optimization model",
+        skills: ["GIS & Spatial Analysis", "Urban Design", "Computer Vision", "Civic Data Modeling", "Public Presentation"],
+        jobs: ["Urban Planner", "Smart-City Data Analyst", "Green Building Consultant", "Mobility Strategist"]
+      },
+      {
+        n: 12, title: "Responsible Consumption and Production", color: "#BF8B2E", pillar: "planet", green: true,
+        streams: ["Business & Law", "Engineering", "Architecture & Design"],
+        hook: "How do we shift from throwaway habits to a smart circular economy?",
+        explain: "This goal promotes reusing, repairing, recycling, and transparent supply chains so products last longer and create far less plastic and electronic waste.",
+        why: "Tracking product footprints and keeping electronics and clothes in circulation saves money while slashing landfill pollution.",
+        example: "A QR-based e-waste portal lets campuses and offices verify that dead batteries and old laptops actually reach certified recyclers.",
+        topic: "circular economy engineering and waste traceability",
+        asset: "circular supply-chain & carbon lifecycle calculator",
+        skills: ["Lifecycle Thinking", "Circular Design", "ESG Analytics", "Waste Auditing", "Sustainable Branding"],
+        jobs: ["Circular Economy Designer", "ESG Reporting Analyst", "Sustainable Brand Strategist", "Supply-Chain Lead"]
+      },
+      {
+        n: 13, title: "Climate Action", color: "#3F7E44", pillar: "planet", green: true,
+        streams: ["Science", "Engineering", "Arts & Humanities"],
+        hook: "How do we cut carbon footprints and help communities handle extreme weather?",
+        explain: "Climate Action tackles rising global temperatures through emissions reduction, clean transitions, and practical early-warning systems for heatwaves and storms.",
+        why: "Understanding local climate data helps communities protect outdoor workers, lower heat stress, and plan smarter long-term resilience.",
+        example: "Compact heat-and-air telemetry nodes map urban hot spots so local teams can plant shade trees and issue timely heat-safety advisories.",
+        topic: "carbon footprint reduction and climate resilience",
+        asset: "micro-climate telemetry & emissions tracking platform",
+        skills: ["Climate Data Analysis", "Python & Visualization", "Carbon Accounting", "Science Communication", "Resilience Design"],
+        jobs: ["Climate Data Analyst", "Carbon Footprint Specialist", "Climate-Tech Engineer", "Environmental Journalist"]
+      },
+      {
+        n: 14, title: "Life Below Water", color: "#0A97D9", pillar: "planet", green: true,
+        streams: ["Science", "Engineering", "Arts & Humanities"],
+        hook: "How do we protect rivers, coasts, and oceans from plastic and pollution?",
+        explain: "This goal safeguards marine life, coastal ecosystems, and clean waterways by reducing plastic litter, chemical runoff, and overfishing.",
+        why: "Most ocean pollution begins far inland—washing down street drains into rivers before reaching coasts and marine habitats.",
+        example: "An automated image-classification model counts floating plastic debris along riverbanks so local cleanup teams know where to act first.",
+        topic: "aquatic pollution detection and marine conservation",
+        asset: "waterway pollutant-tracking & plastic-reduction system",
+        skills: ["Remote Sensing Basics", "Computer Vision", "Environmental Science", "Data Storytelling", "Field Sampling"],
+        jobs: ["Marine Conservation Analyst", "Environmental Data Scientist", "Eco-Packaging Designer", "Coastal Engineer"]
+      },
+      {
+        n: 15, title: "Life on Land", color: "#56C02B", pillar: "planet", green: true,
+        streams: ["Science", "Engineering", "Architecture & Design"],
+        hook: "How do we protect forests, native species, and green corridors?",
+        explain: "Life on Land protects forests, wetlands, healthy soil, and wildlife from deforestation, habitat loss, and land degradation.",
+        why: "Healthy trees and pollinators cool cities, clean the air, prevent soil erosion, and support the crops that feed every community.",
+        example: "Solar acoustic sensors and satellite canopy maps help conservation teams spot illegal logging and protect wildlife corridors early.",
+        topic: "biodiversity monitoring and land-use conservation",
+        asset: "acoustic bio-sensor & satellite canopy dashboard",
+        skills: ["GIS & Satellite Imagery", "Ecology Literacy", "TinyML / Audio AI", "Field Mapping", "Visual Communication"],
+        jobs: ["Conservation Technologist", "GIS Specialist", "Wildlife Educator", "Landscape Ecologist"]
+      },
+      {
+        n: 16, title: "Peace, Justice and Strong Institutions", color: "#00689D", pillar: "governance", green: false,
+        streams: ["Business & Law", "Engineering", "Arts & Humanities"],
+        hook: "How do we build honest systems, fight scams, and protect digital trust?",
+        explain: "This goal supports peaceful communities, fair rules, transparent public records, and strong protections against fraud, corruption, and misinformation.",
+        why: "Online scams, privacy leaks, and tampered records erode trust—building secure, transparent systems protects everyday citizens.",
+        example: "A tamper-evident audit log keeps public records and digital evidence verifiable while protecting personal privacy.",
+        topic: "cyber-trust, transparency, and fair digital systems",
+        asset: "tamper-evident record & digital-rights verification portal",
+        skills: ["Cybersecurity Fundamentals", "Digital Forensics", "Policy & Ethics", "Fact-Checking", "System Auditing"],
+        jobs: ["Cybersecurity Analyst", "Digital Rights Advocate", "Governance & Policy Analyst", "Trust Engineer"]
+      },
+      {
+        n: 17, title: "Partnerships for the Goals", color: "#19486A", pillar: "governance", green: false,
+        streams: ["Business & Law", "Engineering", "Science", "Arts & Humanities", "Medicine & Health", "Architecture & Design"],
+        hook: "How do cross-domain teams combine skills for bigger, lasting impact?",
+        explain: "No single field can solve all 16 goals alone. This final goal unites students, researchers, local communities, and industry around shared open data and teamwork.",
+        why: "When engineers, designers, scientists, and business thinkers work together, solutions become more practical, ethical, and scalable.",
+        example: "An open-API impact hub brings together environmental, health, and transit feeds so multiple community teams can collaborate on shared solutions.",
+        topic: "interdisciplinary collaboration and open-data sharing",
+        asset: "open-API collaboration & multi-team impact hub",
+        skills: ["Cross-Team Leadership", "Open-Source Workflows", "API Integration", "Stakeholder Coordination", "Storytelling"],
+        jobs: ["Partnerships Manager", "Ecosystem Architect", "Open-Source Lead", "Public-Interest Technologist"]
+      }
+    ];
+
+    const STORAGE_SAVED = "student_sdg_explorer_saved_v2";
+    const STORAGE_NOTES = "student_sdg_explorer_notes_v2";
+
+    let savedIds = JSON.parse(localStorage.getItem(STORAGE_SAVED) || "[]");
+    let notesMap = JSON.parse(localStorage.getItem(STORAGE_NOTES) || "{}");
+
+    const state = {
+      search: "",
+      pillar: "all",
+      stream: "all",
+      greenOnly: false,
+      savedOnly: false,
+      view: "grid",
+      currentSdg: null
+    };
+
+    function persist() {
+      localStorage.setItem(STORAGE_SAVED, JSON.stringify(savedIds));
+      localStorage.setItem(STORAGE_NOTES, JSON.stringify(notesMap));
+      updateProgressUI();
+    }
+
+    function updateProgressUI() {
+      const count = savedIds.length;
+      document.getElementById("savedCounter").textContent = `My Saved Goals: ${count} / 17`;
+      document.getElementById("savedProgressBar").style.width = `${Math.round((count / 17) * 100)}%`;
+      const btn = document.getElementById("btnShowSaved");
+      btn.className = state.savedOnly
+        ? "px-2.5 py-1 rounded-full text-[11px] font-semibold border border-emerald-400 bg-emerald-400 text-slate-950 transition"
+        : "px-2.5 py-1 rounded-full text-[11px] font-semibold border border-slate-600 bg-slate-800 text-slate-200 hover:bg-slate-700 transition";
+      btn.textContent = state.savedOnly ? "Showing Saved" : "View Saved";
+    }
+
+    function toggleSave(id, e) {
+      if (e) e.stopPropagation();
+      if (savedIds.includes(id)) savedIds = savedIds.filter(x => x !== id);
+      else savedIds.push(id);
+      persist();
+      render();
+      if (state.currentSdg === id) syncDrawerSaveBtn(id);
+    }
+
+    function toggleSaveCurrent() {
+      if (state.currentSdg !== null) toggleSave(state.currentSdg);
+    }
+
+    function syncDrawerSaveBtn(id) {
+      const isSaved = savedIds.includes(id);
+      const btn = document.getElementById("dSaveBtn");
+      btn.textContent = isSaved ? "★ Saved" : "☆ Save Goal";
+      btn.className = isSaved
+        ? "px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-400 text-slate-950 border border-amber-300 transition"
+        : "px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-100 border border-slate-600 hover:bg-slate-700 transition";
+    }
+
+    function countActiveFilters() {
+      let c = 0;
+      if (state.search.trim()) c++;
+      if (state.pillar !== "all") c++;
+      if (state.stream !== "all") c++;
+      if (state.greenOnly) c++;
+      if (state.savedOnly) c++;
+      return c;
+    }
+
+    function getFiltered() {
+      const q = state.search.trim().toLowerCase();
+      return SDGS.filter(s => {
+        if (state.pillar !== "all" && s.pillar !== state.pillar) return false;
+        if (state.stream !== "all" && !s.streams.includes(state.stream)) return false;
+        if (state.greenOnly && !s.green) return false;
+        if (state.savedOnly && !savedIds.includes(s.n)) return false;
+        if (q) {
+          const hay = [
+            `sdg ${s.n}`, s.title, s.hook, s.explain, s.why, s.example,
+            s.topic, s.asset, ...s.skills, ...s.jobs, ...s.streams
+          ].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function render() {
+      const list = getFiltered();
+      document.getElementById("resultsCount").textContent = `Showing ${list.length} of 17 goals`;
+
+      const active = countActiveFilters();
+      const badge = document.getElementById("activeFilterBadge");
+      badge.textContent = `${active} active`;
+      badge.classList.toggle("hidden", active === 0);
+
+      const gBtn = document.getElementById("btnGreenToggle");
+      gBtn.className = state.greenOnly
+        ? "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-emerald-700 bg-emerald-600 text-white shadow-sm transition"
+        : "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 transition";
+
+      const grid = document.getElementById("gridView");
+      const matrix = document.getElementById("matrixView");
+      const empty = document.getElementById("emptyState");
+
+      if (list.length === 0) {
+        grid.classList.add("hidden");
+        matrix.classList.add("hidden");
+        empty.classList.remove("hidden");
+        return;
+      }
+      empty.classList.add("hidden");
+      grid.classList.toggle("hidden", state.view !== "grid");
+      matrix.classList.toggle("hidden", state.view !== "matrix");
+
+      grid.innerHTML = list.map(s => {
+        const isSaved = savedIds.includes(s.n);
+        return `
+          <article onclick="openDrawer(${s.n})" class="sdg-card cursor-pointer bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col">
+            <div class="h-1.5 w-full" style="background-color:${s.color}"></div>
+            <div class="p-5 flex-1 flex flex-col">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-0.5 rounded-md font-mono text-xs font-bold text-white" style="background-color:${s.color}">SDG ${String(s.n).padStart(2, "0")}</span>
+                <div class="flex items-center gap-1.5">
+                  ${s.green ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Green</span>` : ""}
+                  <span class="text-[10px] font-medium px-2 py-0.5 rounded-full border ${PILLARS[s.pillar].badge}">${PILLARS[s.pillar].label.split(" ")[0]}</span>
+                  <button onclick="toggleSave(${s.n}, event)" title="Save Goal" class="w-7 h-7 rounded-lg flex items-center justify-center border text-sm transition ${isSaved ? 'bg-amber-100 border-amber-300 text-amber-700' : 'bg-slate-50 border-slate-200 text-slate-400 hover:text-amber-600'}">
+                    ${isSaved ? "★" : "☆"}
+                  </button>
+                </div>
+              </div>
+              <h3 class="font-display font-bold text-lg text-slate-900 leading-snug mb-1.5">${s.title}</h3>
+              <p class="text-sm text-slate-600 line-clamp-2 flex-1">${s.hook}</p>
+              <div class="flex flex-wrap gap-1.5 mt-4">
+                ${s.streams.slice(0, 2).map(st => `<span class="font-mono text-[10px] px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">${st}</span>`).join("")}
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                <span class="font-mono text-slate-400">End-to-End Projects</span>
+                <span class="font-semibold text-emerald-700">${isSaved ? "Saved · Open →" : "Explore →"}</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      document.getElementById("matrixBody").innerHTML = list.map(s => {
+        const isSaved = savedIds.includes(s.n);
+        return `
+          <tr onclick="openDrawer(${s.n})" class="hover:bg-slate-50 cursor-pointer transition">
+            <td class="py-3.5 px-4">
+              <span class="px-2 py-0.5 rounded font-mono text-xs font-bold text-white" style="background-color:${s.color}">SDG ${String(s.n).padStart(2, "0")}</span>
+            </td>
+            <td class="py-3.5 px-4">
+              <div class="font-display font-bold text-slate-900">${s.title}</div>
+              <div class="text-xs text-slate-500 line-clamp-1">${s.hook}</div>
+            </td>
+            <td class="py-3.5 px-4 hidden sm:table-cell">
+              <span class="text-[11px] font-medium px-2 py-0.5 rounded-full border whitespace-nowrap ${PILLARS[s.pillar].badge}">${PILLARS[s.pillar].label}</span>
+            </td>
+            <td class="py-3.5 px-4 hidden md:table-cell text-xs text-slate-600">${s.streams.slice(0, 2).join(", ")}</td>
+            <td class="py-3.5 px-4 hidden lg:table-cell">${s.green ? '<span class="text-[11px] font-semibold text-emerald-700">Yes</span>' : '<span class="text-[11px] text-slate-400">—</span>'}</td>
+            <td class="py-3.5 px-4 text-right whitespace-nowrap">
+              <button onclick="toggleSave(${s.n}, event)" class="mr-2 text-sm ${isSaved ? 'text-amber-500' : 'text-slate-300 hover:text-amber-500'}">${isSaved ? "★" : "☆"}</button>
+              <span class="text-xs font-semibold text-emerald-700">Open →</span>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function openDrawer(n) {
+      const s = SDGS.find(x => x.n === n);
+      if (!s) return;
+      state.currentSdg = n;
+      populateDrawer(s);
+      const ov = document.getElementById("drawerOverlay");
+      ov.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+      requestAnimationFrame(() => {
+        document.getElementById("drawerBackdrop").classList.remove("opacity-0");
+        document.getElementById("drawerPanel").classList.remove("translate-x-full");
+      });
+    }
+
+    function populateDrawer(s) {
+      const b = document.getElementById("dBadge");
+      b.textContent = `SDG ${String(s.n).padStart(2, "0")}`;
+      b.style.backgroundColor = s.color;
+      document.getElementById("dPillarBadge").textContent = PILLARS[s.pillar].label;
+      document.getElementById("dGreenTag").classList.toggle("hidden", !s.green);
+      document.getElementById("dTitle").textContent = s.title;
+      document.getElementById("dHook").textContent = s.hook;
+      syncDrawerSaveBtn(s.n);
+
+      // Tab 1: Overview
+      document.getElementById("dExplain").textContent = s.explain;
+      document.getElementById("dWhy").textContent = s.why;
+      document.getElementById("dExample").textContent = s.example;
+      document.getElementById("dStreams").innerHTML = s.streams.map(st =>
+        `<span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-800 border border-slate-200">${st}</span>`
+      ).join("");
+
+      // Tab 2: End-to-End Projects (semester-long builds)
+      document.getElementById("dProjFraming").textContent = `Interview people affected by gaps in ${s.topic} across local communities, campuses, or service centers. Document baseline bottlenecks, cost constraints, and one clear, measurable problem statement to solve over the semester.`;
+      document.getElementById("dProjDesign").textContent = `Architect a modular, affordable, and secure ${s.asset}. Define data flows, hardware/software components, privacy safeguards, and clear success metrics—making sure the design stays practical for everyday users.`;
+      document.getElementById("dProjProto").textContent = `Build a complete working prototype of your ${s.asset} and test it directly in a real setting with live users. Collect honest performance logs, fix failure cases, and iterate based on field feedback.`;
+      document.getElementById("dProjImpact").textContent = `Publish before-and-after results proving how your solution improved ${s.topic}—such as resources saved, time cut, errors reduced, or people reached—along with a clean guide so others can adopt or scale it.`;
+
+      // Tab 3: Real-World Impact (7 Levels)
+      const levels = [
+        ["1. Individual", `Adopt practical daily habits related to ${s.topic} and track your personal contribution over time.`],
+        ["2. Campus", `Turn hostels, labs, and classrooms into testbeds by running live trials of ${s.asset} and sharing open results.`],
+        ["3. Local Community", `Partner with neighborhood groups to gather real feedback and solve practical everyday bottlenecks in ${s.topic}.`],
+        ["4. City", `Help urban centers apply data from ${s.asset} to improve public services, safety, and resource efficiency.`],
+        ["5. State", `Support wider regional rollouts by documenting replicable workflows and low-cost standards for ${s.topic}.`],
+        ["6. National", `Align student innovations with broader public infrastructure and inclusive development priorities.`],
+        ["7. Global", `Share open-source designs, datasets, and lessons learned so teams worldwide can adapt your solution.`]
+      ];
+      document.getElementById("dImpactLevels").innerHTML = levels.map(([label, desc]) => `
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="font-display font-bold text-sm text-slate-900 mb-1">${label}</div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${desc}</p>
+        </div>
+      `).join("");
+
+      // Tab 4: Skills & Career Paths
+      document.getElementById("dSkills").innerHTML = s.skills.map(sk =>
+        `<span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">${sk}</span>`
+      ).join("");
+      document.getElementById("dJobs").innerHTML = s.jobs.map(j =>
+        `<div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 font-display font-bold text-sm text-slate-900">${j}</div>`
+      ).join("");
+
+      // Tab 5: My Project Notes
+      document.getElementById("dNoteBox").value = notesMap[s.n] || "";
+      document.getElementById("dNoteStatus").textContent = "";
+
+      document.getElementById("btnPrev").disabled = s.n <= 1;
+      document.getElementById("btnNext").disabled = s.n >= 17;
+      document.getElementById("btnPrev").classList.toggle("opacity-40", s.n <= 1);
+      document.getElementById("btnNext").classList.toggle("opacity-40", s.n >= 17);
+    }
+
+    function closeDrawer() {
+      document.getElementById("drawerBackdrop").classList.add("opacity-0");
+      document.getElementById("drawerPanel").classList.add("translate-x-full");
+      document.body.style.overflow = "";
+      state.currentSdg = null;
+      setTimeout(() => document.getElementById("drawerOverlay").classList.add("hidden"), 250);
+    }
+
+    function navigateDrawer(step) {
+      if (state.currentSdg === null) return;
+      const next = state.currentSdg + step;
+      if (next >= 1 && next <= 17) {
+        state.currentSdg = next;
+        populateDrawer(SDGS.find(x => x.n === next));
+      }
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    function toggleGreenOnly() { state.greenOnly = !state.greenOnly; render(); }
+    function toggleSavedOnly() { state.savedOnly = !state.savedOnly; updateProgressUI(); render(); }
+
+    function resetFilters() {
+      Object.assign(state, { search: "", pillar: "all", stream: "all", greenOnly: false, savedOnly: false });
+      document.getElementById("searchInput").value = "";
+      document.getElementById("streamSelect").value = "all";
+      document.querySelectorAll(".pillar-pill").forEach(p => {
+        const on = p.dataset.pillar === "all";
+        p.classList.toggle("bg-slate-900", on);
+        p.classList.toggle("text-white", on);
+        p.classList.toggle("font-semibold", on);
+        p.classList.toggle("bg-slate-100", !on);
+        p.classList.toggle("text-slate-700", !on);
+      });
+      updateProgressUI();
+      render();
+    }
+
+    document.getElementById("searchInput").addEventListener("input", e => { state.search = e.target.value; render(); });
+    document.getElementById("streamSelect").addEventListener("change", e => { state.stream = e.target.value; render(); });
+
+    document.getElementById("dNoteBox").addEventListener("input", e => {
+      if (state.currentSdg === null) return;
+      notesMap[state.currentSdg] = e.target.value;
+      persist();
+      document.getElementById("dNoteStatus").textContent = "Saved automatically in your browser";
+    });
+
+    document.querySelectorAll(".pillar-pill").forEach(p => p.addEventListener("click", () => {
+      state.pillar = p.dataset.pillar;
+      document.querySelectorAll(".pillar-pill").forEach(b => {
+        const on = b === p;
+        b.classList.toggle("bg-slate-900", on);
+        b.classList.toggle("text-white", on);
+        b.classList.toggle("font-semibold", on);
+        b.classList.toggle("bg-slate-100", !on);
+        b.classList.toggle("text-slate-700", !on);
+      });
+      render();
+    }));
+
+    document.querySelectorAll(".drawer-tab").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+      document.getElementById(`tab-${b.dataset.tab}`).classList.remove("hidden");
+      document.querySelectorAll(".drawer-tab").forEach(t => {
+        const on = t === b;
+        t.classList.toggle("border-emerald-600", on);
+        t.classList.toggle("text-emerald-700", on);
+        t.classList.toggle("font-semibold", on);
+        t.classList.toggle("border-transparent", !on);
+        t.classList.toggle("text-slate-500", !on);
+      });
+    }));
+
+    document.getElementById("btnGridView").addEventListener("click", () => {
+      state.view = "grid";
+      document.getElementById("btnGridView").className = "px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-900 text-white transition";
+      document.getElementById("btnMatrixView").className = "px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 transition";
+      render();
+    });
+    document.getElementById("btnMatrixView").addEventListener("click", () => {
+      state.view = "matrix";
+      document.getElementById("btnMatrixView").className = "px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-900 text-white transition";
+      document.getElementById("btnGridView").className = "px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 transition";
+      render();
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        if (state.currentSdg !== null) closeDrawer();
+        closeModal("starterModal");
+        closeModal("glossaryModal");
+      }
+      if (state.currentSdg !== null && document.activeElement.tagName !== "TEXTAREA") {
+        if (e.key === "ArrowRight") navigateDrawer(1);
+        if (e.key === "ArrowLeft") navigateDrawer(-1);
+      }
+    });
+
+    updateProgressUI();
+    render();
+  </script>
+</body>
+</html>
